@@ -4,12 +4,12 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Dice
+  - Ball
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Dice
+  - Ball
   - Water
   - UI
   - 
