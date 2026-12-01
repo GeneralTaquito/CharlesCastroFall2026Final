@@ -10,6 +10,8 @@ public class HoleGame_Manager : MonoBehaviour
     public TextMeshProUGUI timeText;
     public TextMeshProUGUI Confirm;
     public GameObject Curtain;
+    public GameObject Ball;
+    public Transform Spawnpos;
 
     public Stages CurrentStage = Stages.None;
     public enum Stages
@@ -24,6 +26,7 @@ public class HoleGame_Manager : MonoBehaviour
     {
         Confirm.gameObject.SetActive(true);
         Curtain.gameObject.transform.position = new Vector3(-2f, 3.5f, 0f);
+        InvokeRepeating("Spawnball", 0f, 3f);
     }
 
     public void Update()
@@ -117,4 +120,8 @@ public class HoleGame_Manager : MonoBehaviour
         // reveal score and fade to the next minigame also chalk down the score to add to the final score total
     }
 
+    void Spawnball()
+    {
+        Instantiate(Ball, Spawnpos);
+    }
 }
