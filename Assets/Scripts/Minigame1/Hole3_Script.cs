@@ -16,6 +16,10 @@ public class Hole3_Script : MonoBehaviour
         if (other.CompareTag("Ball"))
         {
             Game_Manager.HoleScore += 500;
+            if (other.gameObject.TryGetComponent<Ball_Script>(out Ball_Script ball))
+            {
+                ball.Explode();
+            }
         }
     }
     public void Update() //its gonna look crazy but this will somehow make each stage have its individual pathing of the scoring hole

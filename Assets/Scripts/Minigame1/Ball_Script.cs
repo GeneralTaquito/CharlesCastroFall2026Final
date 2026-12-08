@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Ball_Script : MonoBehaviour
@@ -10,11 +11,14 @@ public class Ball_Script : MonoBehaviour
 
     TempParent_Script TempParent;
     Rigidbody rb;
+    AudioSource ballsound;
+    public AudioClip ping;
 
     Vector3 objectpos;
 
     void Start()
     {
+        ballsound = GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody>();
         TempParent = TempParent_Script.Instance;
     }
@@ -82,5 +86,18 @@ public class Ball_Script : MonoBehaviour
             this.transform.SetParent(null);
             rb.useGravity = true;
         }
+    }
+
+
+    public void Explode()
+    {
+        ballsound.PlayOneShot(ping, 1.0f);
+        StartCoroutine(Slowblow());
+    }
+
+    IEnumerator Slowblow()
+    {
+        yield return new WaitForSeconds(0.7f);
+        Destroy(gameObject);
     }
 }
