@@ -19,6 +19,7 @@ public class Hole3_Script : MonoBehaviour
             if (other.gameObject.TryGetComponent<Ball_Script>(out Ball_Script ball))
             {
                 ball.Explode();
+                HGmanager.Ballcount -= 1;
             }
         }
     }

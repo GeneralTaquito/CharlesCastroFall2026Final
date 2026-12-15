@@ -70,7 +70,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 9c52ebeb99afbb84b9c63372faa3e615, type: 3}
+  - {fileID: 2100000, guid: 214f088daf1d3b64fa928bc16c7443b9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -155,7 +155,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball_Script
   throwforce: 800
-  ping: {fileID: 8300000, guid: ba4b903f4a2d6db47a8e9bec2ea3ecb4, type: 3}
+  ping: {fileID: 8300000, guid: cc35ec724d7742d4d9ce30f5b6164248, type: 3}
+  ping2: {fileID: 8300000, guid: bed5df44c0448074cab68b575e84767d, type: 3}
 --- !u!82 &-5948827886131253623
 AudioSource:
   m_ObjectHideFlags: 0

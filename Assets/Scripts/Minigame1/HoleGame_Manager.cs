@@ -14,10 +14,11 @@ public class HoleGame_Manager : MonoBehaviour
     public Transform Spawnpos;
 
     public AudioClip Countdown;
+    public AudioClip curtainsound;
     public bool countdowncheck = false;
     public AudioSource Playersounds;
 
-    private int Ballcount;
+    public int Ballcount;
     private int Maxedcount = 9;
 
     public Stages CurrentStage = Stages.None;
@@ -34,8 +35,6 @@ public class HoleGame_Manager : MonoBehaviour
         Confirm.gameObject.SetActive(true);
         Curtain.gameObject.transform.position = new Vector3(-2f, 3.5f, 0f);
         timeText.gameObject.SetActive(false);
-
-        StartCoroutine(Spawnball());
     }
     IEnumerator Spawnball()
     {
@@ -49,7 +48,10 @@ public class HoleGame_Manager : MonoBehaviour
 
     public void Update()
     {
-
+        if (Ballcount < 1)
+        {
+            StartCoroutine(Spawnball());
+        }
         switch (CurrentStage)
         {
             case Stages.None:
@@ -129,6 +131,7 @@ public class HoleGame_Manager : MonoBehaviour
         Timer = 30f;
         CurrentStage = Stages.Stage1;
         timeText.gameObject.SetActive(true);
+        Playersounds.PlayOneShot(curtainsound, 1.0f);
     }
 
     IEnumerator Stage2Trans()

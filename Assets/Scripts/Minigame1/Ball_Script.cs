@@ -13,11 +13,14 @@ public class Ball_Script : MonoBehaviour
     Rigidbody rb;
     AudioSource ballsound;
     public AudioClip ping;
+    public AudioClip ping2;
+    SphereCollider scol;
 
     Vector3 objectpos;
 
     void Start()
     {
+        scol = GetComponent<SphereCollider>();
         ballsound = GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody>();
         TempParent = TempParent_Script.Instance;
@@ -93,11 +96,19 @@ public class Ball_Script : MonoBehaviour
     {
         ballsound.PlayOneShot(ping, 1.0f);
         StartCoroutine(Slowblow());
+        Destroy(scol);
     }
 
-    IEnumerator Slowblow()
+    public void Explodewrong()
     {
-        yield return new WaitForSeconds(0.7f);
+        ballsound.PlayOneShot(ping2, 1.0f);
+        StartCoroutine(Slowblow());
+        Destroy(scol);
+    }
+    public IEnumerator Slowblow()
+    {
+        yield return new WaitForSeconds(1f);
         Destroy(gameObject);
+        
     }
 }
