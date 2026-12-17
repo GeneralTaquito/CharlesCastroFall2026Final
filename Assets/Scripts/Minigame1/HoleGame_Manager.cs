@@ -3,6 +3,7 @@ using System.Collections;
 using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class HoleGame_Manager : MonoBehaviour
 {
@@ -152,7 +153,7 @@ public class HoleGame_Manager : MonoBehaviour
 
     IEnumerator MinigameEnd()
     {
-        yield return new WaitForSeconds(3f);
-        // reveal score and fade to the next minigame also chalk down the score to add to the final score total
+        yield return new WaitForSeconds(5f);
+        SceneManager.LoadScene("Game 2");
     }
 }

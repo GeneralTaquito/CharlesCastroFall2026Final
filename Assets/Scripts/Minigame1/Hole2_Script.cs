@@ -15,7 +15,7 @@ public class Hole2_Script : MonoBehaviour
     {
         if (other.CompareTag("Ball"))
         {
-            Game_Manager.HoleScore += 250;
+            Game_Manager.HoleScore += 100;
             if (other.gameObject.TryGetComponent<Ball_Script>(out Ball_Script ball))
             {
                 ball.Explode();
